@@ -228,6 +228,7 @@ developer_tools=(
 	"ruby"
 	"scrcpy"										# Display and control Android devices
 	"semgrep"										# Static analysis tool for finding bugs and security vulnerabilities
+	"shellcheck"								# Static analysis and linter for shell scripts
 	"sonar-scanner"
 	"swift-format"							# Formatting technology for Swift source code
 	"swiftlint"									# Tool to enforce Swift style and conventions
