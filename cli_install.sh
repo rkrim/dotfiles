@@ -303,6 +303,7 @@ ai_apps=(
 	"claude"										# Anthropic's official Claude AI desktop app
 	"claude-code"								# Anthropic's Terminal-based AI coding assistant
 	"cmux"											# Ghostty-based terminal for AI coding agents
+	"codex"											# OpenAI's terminal-based AI coding agent
 	"conductor"									# Claude code parallelisation
 	"google-gemini"							# Google's official Gemini AI desktop app
 	"jan"												# Offline AI chat tool
