@@ -74,6 +74,12 @@ _export_brew_packages_environment() {
 	# Android development
 	if [[ -d "$HOMEBREW_PREFIX/share/android-commandlinetools" ]]; then
 		export ANDROID_HOME="$HOMEBREW_PREFIX/share/android-commandlinetools"
+	elif [[ -d "$HOME/Library/Android/sdk" ]]; then
+		export ANDROID_HOME="$HOME/Library/Android/sdk"
+		echo >&2 "Warning: Android SDK found in '$HOME/Library/Android/sdk' is not installed via Homebrew"
+	fi
+
+	if [[ -n "$ANDROID_HOME" ]]; then
 		export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
 		export PATH="$ANDROID_HOME/platform-tools:$PATH"
 		export PATH="$ANDROID_HOME/tools:$PATH"

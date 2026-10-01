@@ -872,16 +872,16 @@ function install_android_env {
 	fi
 
 	# Find latest build-tools
-	local latest_build_tools=$(echo "$sdk_list" | grep -o "build-tools;[0-9.]*" | sort -V | tail -1)
+	local latest_build_tools=$(echo "$sdk_list" | grep -E "^\s*build-tools;[0-9]+(\.[0-9]+)*\s*\|" | awk '{print $1}' | sort -V | tail -1)
 	if [[ -z "$latest_build_tools" ]]; then
-		latest_build_tools="build-tools;36.1.0" # Fallback
+		latest_build_tools="build-tools;37.0.0" # Fallback
 		print_warning "Could not detect latest build-tools, using fallback: $latest_build_tools"
 	else
 		echo "Latest build-tools detected: $latest_build_tools"
 	fi
 
 	# Find latest platform
-	local latest_platform=$(echo "$sdk_list" | grep -o "platforms;android-[0-9]*" | sort -V | tail -1)
+	local latest_platform=$(echo "$sdk_list" | grep -E "^\s*platforms;android-[0-9]+(\.[0-9]+)?\s*\|" | awk '{print $1}' | sort -V | tail -1)
 	if [[ -z "$latest_platform" ]]; then
 		latest_platform="platforms;android-36" # Fallback
 		print_warning "Could not detect latest platform, using fallback: $latest_platform"
@@ -893,12 +893,14 @@ function install_android_env {
 	echo "Installing Android SDK packages to $android_sdk_root..."
 	# yes | handles license acceptance
 	# cmdline-tools handled by homebrew (install leads to duplicate)
-	if ! yes | sdkmanager --sdk_root="$android_sdk_root" \
+	local install_output
+	if ! install_output=$(yes | sdkmanager --sdk_root="$android_sdk_root" \
 		"platform-tools" \
 		"$latest_build_tools" \
 		"$latest_platform" \
-		"emulator" > /dev/null 2>&1; then
+		"emulator" 2>&1); then
 		print_warning "Error: Failed to install Android SDK packages."
+		echo "$install_output" | grep -E "Warning:|Error:" >&2
 		return "$EXIT_FAILURE"
 	fi
 
