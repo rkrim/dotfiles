@@ -7,7 +7,7 @@
 - 🍺 **Automated Homebrew setup** - Installs and manages packages with better output than `brew bundle`
 - 🔗 **Symlinked dotfiles** - Keeps your configurations in sync
 - ⚙️ **Optional system preferences** - Provides `macos_defaults.sh` for manual macOS customization
-- 🛠️ **Version managers** - Prefers [mise](https://mise.jdx.dev/) and falls back to [asdf](https://asdf-vm.com/)
+- 🛠️ **Runtime manager** - [mise](https://mise.jdx.dev/) manages development tools
 - 🎨 **Shell customization** - Bash, Zsh, and Nushell configurations with modern tooling
 
 ## 🎯 Quick Start
@@ -42,7 +42,7 @@ Want to install somewhere else? Just specify the path:
 
 ### Package Managers
 - **Homebrew** - macOS package manager
-- **mise with asdf fallback** - Runtime version management for Node.js, Java, Python, Ruby, Rust, and related tools
+- **mise** - Runtime version management for Node.js, Java, Python, Ruby, Rust, and related tools
 
 ### Development Tools
 - Git, Node.js, Python, Ruby, Rust
@@ -79,7 +79,7 @@ After installation, top-level entries in `~/Developer/dotfiles/home_files/` are 
 - `.bashrc` → Shell configuration
 - `.aliases` → Command aliases
 - `.gitconfig` → Git settings
-- `.tool-versions` → Runtime versions (mise/asdf)
+- `.config/mise/config.toml` → Global runtime versions. Projects can override these with `mise.toml` or `.tool-versions`.
 - `.config` → Application configuration
 - And more...
 

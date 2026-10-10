@@ -38,6 +38,7 @@ fi
 ### NOGO APPS/TOOLS & WHY ###
 # "android-file-transfer"   // Using alternative: OpenMTP / AndroidFileSync
 # "arc"                     // Using alternative: Zen
+# "asdf"                    // Using alternative: mise
 # "atom"                    // Using alternative: VSCode
 # "bluesnooze"              // Using alternative: vorssaint
 # "blobsaver"               // Deprecated: saving blobs is obsolete on modern iOS & disabled in Homebrew
@@ -190,7 +191,6 @@ developer_tools=(
 	"android-cli"								# CLI for Android app development with AI agents
 	"android-commandlinetools"	# Android Command-line tools for building and debugging apps
 	"ansifilter"								# Strip or convert ANSI codes into HTML, (La)Tex, RTF, or BBCode
-	"asdf"											# Extendable version manager
 	"boost"
 	"carthage"
 	"chisel"
@@ -217,7 +217,7 @@ developer_tools=(
 	"ios-deploy"								# CLI to Install and debug iPhone apps
 	"jq"
 	"languagetool"							# Style and grammar checker
-	"mise"											# Polyglot runtime manager (asdf rust clone)
+	"mise"											# Polyglot runtime manager
 	"mitmproxy"
 	"mkcert"										# Simple tool to make locally-trusted development certificates
 	"nss"												# Libraries for security-enabled client and server applications
@@ -584,57 +584,14 @@ print_title "Update user default Shell (Requires Password):\n"
 add_acceptable_shell "$(command -v bash)" default
 add_acceptable_shell "$(command -v zsh)"
 
-# Detect which version manager is available (mise > asdf > none)
-version_manager=$(detect_version_manager)
-
-if [[ "$version_manager" == "none" ]]; then
+# Install global defaults from ~/.config/mise/config.toml without rewriting pins.
+if command -v mise &> /dev/null; then
 	echo
-	print_title "Version Manager Not Found\n"
-	echo "Neither 'mise' nor 'asdf' is installed. Tool version management will be skipped."
-	echo "To enable tool version management, install one of the following:"
-	echo "  • mise (recommended):  brew install mise"
-	echo "  • asdf (alternative):  brew install asdf"
-	echo
+	print_title "Install mise tools\n"
+	_init_mise bash
+	(cd "$HOME" && mise install) || print_warning "Could not install all configured mise tools"
 else
-	echo
-	print_title "Version Manager: Using $version_manager for tools installation\n"
-
-	# Initialize the version manager
-	case "$version_manager" in
-		mise)
-			mkdir -p "$HOME/.config/mise"
-			_init_mise bash
-			mise trust "$HOME/.config/mise" 2> /dev/null || true
-			;;
-		asdf)
-			mkdir -p "$HOME/.asdf"
-			_init_asdf
-			;;
-	esac
-
-	# Install version manager plugins
-	echo
-	print_title "Install version manager plugins\n"
-	vm_plugins=("nodejs" "pnpm" "java" "yarn" "python" "ruby" "rust")
-	vm_batch_install_plugins vm_plugins[@]
-
-	# Install tool versions (tool:version:set_global[true/false])
-	echo
-	print_title "Install tool versions\n"
-	vm_versions=(
-		"nodejs:lts:true"								# Install Node.js LTS and set as global
-		"nodejs:latest:false"						# Install Node.js latest
-		"pnpm:latest:true"							# Install pnpm latest and set as global (requires Node.js)
-		"yarn:latest:true"							# Install yarn latest and set as global (requires Node.js)
-		"java:8:false"									# Install latest Java 8 (reference version)
-		"java:17:false"									# Install latest Java 17
-		"java:21:true"									# Install latest Java 21 LTS and set as global
-		"java:latest:false"							# Install latest Java version
-		"python:latest:true"						# Install Python latest and set as global
-		"ruby:latest:true"							# Install Ruby latest and set as global
-		"rust:latest:true"							# Install Rust latest and set as global
-	)
-	vm_batch_install_versions vm_versions[@]
+	print_warning "Skipping runtime installation. Install mise with 'brew install mise'."
 fi
 
 echo

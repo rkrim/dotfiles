@@ -3,13 +3,9 @@
 
 [settings]
 experimental = true
-legacy_version_file = true  # Support asdf .tool-versions files
-plugin_autoupdate_last_check_duration = "7d"
-always_keep_download = false
 always_keep_install = false
 verbose = false
 quiet = false
-asdf_compat = true  # Enable asdf compatibility mode
 
 [tools]
 # Global tool versions managed by mise
@@ -23,10 +19,10 @@ asdf_compat = true  # Enable asdf compatibility mode
 # java = "21"
 
 dotnet = "latest"
-java = "temurin-21.0.12+101.0.LTS"
+java = "temurin-21.0.13.1+2.0.LTS"
 node = "24.21.0"
 "npm:npkill" = "latest"
-pnpm = "11.28.2"
+pnpm = "12.11.2"
 python = "3.14.7"
 ruby = "4.0.7"
 rust = "1.98.1"

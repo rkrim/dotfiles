@@ -154,57 +154,22 @@ _export_session_ls_colors() {
 	fi
 }
 
-# detect_version_manager()
-# Detect which version manager is available (Priority: mise > asdf > none)
-# @return: 0 if found, 1 if not found | Echoes "mise", "asdf", or "none"
-detect_version_manager() {
-	if command -v mise &> /dev/null; then
-		echo "mise"
-		return 0
-	elif command -v asdf &> /dev/null; then
-		echo "asdf"
-		return 0
-	else
-		echo "none"
-		return 1
-	fi
-}
-
-# Java version switcher
+# List installed Java versions or select one for the current shell.
 javahome() {
-	local version=$1
-	local manager
-
-	manager=$(detect_version_manager)
-
-	if [[ "$manager" == "none" ]]; then
-		echo >&2 "Error: Java version manager not found (neither mise nor asdf is installed)."
+	if ! command -v mise &> /dev/null; then
+		echo >&2 "Java version switching requires mise."
 		return 1
 	fi
-
-	# Action: List versions (if no arg provided)
-	if [[ -z "$version" ]]; then
-		echo "Installed Java versions ($manager):"
-		if [[ "$manager" == "mise" ]]; then
-			mise ls java --installed
-		else
-			asdf list java
-		fi
-		return 0
+	if [[ -z "${1:-}" ]]; then
+		mise ls java --installed
+		return $?
 	fi
 
-	# Action: Switch version
-	if [[ "$manager" == "mise" ]]; then
-		# 1. Set the version variable (MISE_JAVA_VERSION)
-		eval "$(command mise shell "java@$version")"
-
-		# 2. Force immediate environment update (PATH, JAVA_HOME)
-		eval "$(command mise env)"
-	else
-		# asdf shell sets environment for current shell
-		asdf shell java "$version"
-	fi
-
+	local exports
+	exports=$(command mise shell "java@$1") || return 1
+	eval "$exports"
+	exports=$(command mise env) || return 1
+	eval "$exports"
 	java -version
 }
 
@@ -280,21 +245,6 @@ _bash_update_terminal_behavior() {
 	esac
 }
 
-# Initialize asdf version manager
-# asdf must be initialized after Homebrew but before other tools
-# asdf automatically prepends ~/.asdf/shims to PATH, ensuring asdf-managed tools take precedence
-_init_asdf() {
-	# ASDF_DIR should always point to ~/.asdf for data (plugins, shims, etc.)
-	export ASDF_DIR="$HOME/.asdf"
-	local ASDF_BREW_PREFIX="$(brew --prefix asdf 2> /dev/null)"
-	if [[ -z "$ASDF_BREW_PREFIX" ]]; then
-		echo >&2 "Warning: asdf init files not foud"
-		return 1
-	fi
-	[ -s "$ASDF_BREW_PREFIX/libexec/asdf.sh" ] && source "$ASDF_BREW_PREFIX/libexec/asdf.sh"
-	[[ -n "$BASH_VERSION" ]] && [ -s "$ASDF_BREW_PREFIX/etc/bash_completion.d/asdf" ] && source "$ASDF_BREW_PREFIX/etc/bash_completion.d/asdf"
-}
-
 # Initialize mise version manager
 # @param1 required, shell name (bash, zsh, fish, etc.)
 # mise must be initialized after Homebrew but before other tools
@@ -304,14 +254,6 @@ _init_mise() {
 		return 1
 	fi
 	eval "$(mise activate "$1")"
-}
-
-# Initialize version manager (mise takes precedence over asdf)
-# @param1 required, shell name (bash, zsh, fish, etc.)
-_init_version_manager() {
-	if ! _init_mise "$1" &> /dev/null; then
-		_init_asdf
-	fi
 }
 
 # Initialize atuin shell history
@@ -456,7 +398,7 @@ _init_zellij() {
 #   fzf's CTRL-T/CTRL-R/ALT-C key bindings are unaffected by this ordering.
 _load_common_commands() {
 	local shell_name="$1"
-	_init_version_manager "$shell_name"
+	_init_mise "$shell_name"
 	_init_bat
 	_init_starship "$shell_name"
 	_init_atuin "$shell_name"

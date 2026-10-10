@@ -75,12 +75,10 @@ alias tlrc="tldr"
 ### Web services shortcuts
 alias weather="curl wttr.in"
 
-### Java version quick select (using asdf)
-if command -v asdf &> /dev/null; then
-	alias java_list='asdf list java'
-	alias java_versions='asdf list all java | grep -E "(temurin|adoptopenjdk|openjdk).*17"'
-	# Example alias:
-	# alias java_11='asdf shell java temurin-11.0.21+9 && java --version'
+### Java versions
+if command -v mise &> /dev/null; then
+	alias java_list='mise ls java --installed'
+	alias java_versions='mise ls-remote java'
 fi
 
 ### Nushell
