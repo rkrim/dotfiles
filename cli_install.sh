@@ -152,6 +152,7 @@ cli_tools=(
 	"topgrade"									# Upgrade all the things
 	"tpm"												# Plugin manager for tmux
 	"tree"
+	"tuios"											# Terminal UI OS (Terminal Multiplexer)
 	"vitorgalvao/tiny-scripts/cask-repair"
 	"wifi-password"							# Show recorded WiFi password
 	"yt-dlp"										# Audio/Video downloader
