@@ -237,6 +237,7 @@ developer_tools=(
 	"tig"
 	"tuist"											# Manage Xcode projects
 	"uv"												# Extremely fast Python package installer and resolver
+	"vercel"										# Deploy and manage Vercel projects
 	"vim"
 	"watch"
 	"watchman"
