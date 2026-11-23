@@ -291,6 +291,7 @@ cask_browsers=(
 	"helium-browser"						# Chromium-based web browser (Privacy Focus)
 	"microsoft-edge"						# Microsoft Web Browser
 	"responsively"							# Responsive web development Browser (Electron based)
+	"search-browser"						# WebKit-based web browser
 	"thebrowsercompany-dia"			# Chromium based web browser (AI Focused, The Browser Company)
 	"tor-browser"								# Web Browser focusing on Security
 	"zen"												# Zen Browser
