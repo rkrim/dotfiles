@@ -56,6 +56,7 @@ fi
 # "impactor"                // Disabled: Discontinued upstream
 # "jd-gui"                  // Unidentified developer (signature), no permission
 # "keepingyouawake"         // Using alternative: vorssaint
+# "logseq"                  // Using alternative: Obsidian
 # "macdown"                 // Using alternative: macdown-3000
 # "monitorcontrol"          // Using alternative: vorssaint
 # "neofetch"                // Using alternative: fastfetch (neofetch discontinued upstream)
@@ -399,7 +400,6 @@ ui_apps=(
 	"languagetool-desktop"			# Grammar, spelling and style suggestions
 	"latest"										# Shows latest app updates
 	"localsend"									# Open-source cross-platform alternative to AirDrop
-	"logseq"										# Open-source & Privacy-first platform for knowledge sharing and management
 	"lulu"											# Open-source firewall to block unknown outgoing connections
 	"maccy"
 	"macdown-3000"							# Markdown editor with live preview and syntax highlighting
