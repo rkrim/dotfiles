@@ -277,6 +277,8 @@ function dotfiles_symlink {
 	dotfiles=()
 	if [ -d "$files_location" ] && [ "$(ls -A "$files_location")" ]; then
 		for file_path in "$files_location"/*; do
+			# Dolt owns its machine-specific state under ~/.dolt.
+			[[ "$file_path" == home_files/dolt ]] && continue
 			dotfiles+=("${file_path##*/}")
 		done
 	fi

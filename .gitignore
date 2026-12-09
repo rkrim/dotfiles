@@ -78,6 +78,7 @@ home_files/android/*
 home_files/claude/*
 home_files/gnupg/*
 home_files/config/*
+/home_files/dolt/
 home_files/config/ghostty/ghostty-shaders
 home_files/config/zed/conversations
 home_files/config/zed/prompts

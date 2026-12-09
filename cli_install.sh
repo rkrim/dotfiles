@@ -104,6 +104,7 @@ cli_tools=(
 	"atuin"											# A modern, easy-to-use shell history manager
 	"autoconf"
 	"bat"												# Cat with syntax highlighting and Git integration
+	"beads"											# Distributed graph issue tracker for AI agents (bd)
 	"binutils"
 	"carapace"									# A shell autocomplete library
 	"coreutils"
@@ -602,7 +603,13 @@ install_android_env
 
 echo
 print_title "Git author information\n"
-./git_user_setup.sh || print_warning "Git author setup did not complete"
+if ./git_user_setup.sh; then
+	if command -v dolt &> /dev/null; then
+		./dolt_user_sync.sh || print_warning "Dolt author setup did not complete"
+	fi
+else
+	print_warning "Git author setup did not complete"
+fi
 
 echo
 print_title "Install Mac AppStore Apps\n"
