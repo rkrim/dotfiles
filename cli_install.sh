@@ -601,5 +601,9 @@ print_title "Install Android Development Environment\n"
 install_android_env
 
 echo
+print_title "Git author information\n"
+./git_user_setup.sh || print_warning "Git author setup did not complete"
+
+echo
 print_title "Install Mac AppStore Apps\n"
 ./mas_installer.sh
