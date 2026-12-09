@@ -51,3 +51,8 @@ shell-integration-features = ssh-env,ssh-terminfo
 macos-option-as-alt = left
 # Send a line feed (LF) on Shift+Enter for multiline terminal input.
 keybind = shift+enter=text:\x0a
+# Cmd+K clears screen and scrollback, like VS Code.
+# The chained Ctrl+L (form feed) also clears inside full-screen apps such as tuios,
+# where Ghostty's own clear_screen has no effect.
+keybind = cmd+k=clear_screen
+keybind = chain=text:\x0c

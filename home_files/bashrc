@@ -35,6 +35,10 @@ _bash_init_preexec
 # Load common commands (starship, bat, zoxide, etc.) for interactive shells
 if [[ $- =~ i ]]; then
 	_load_common_commands bash
+
+	# Ctrl+L also erases scrollback (CSI 3 J), so terminals that map Cmd+K to
+	# Ctrl+L (Ghostty, tuios panes) behave like VS Code's clear.
+	bind -x '"\C-l": printf "\e[H\e[2J\e[3J"'
 fi
 
 # Complete bash-preexec installation after all other prompt commands are registered.
