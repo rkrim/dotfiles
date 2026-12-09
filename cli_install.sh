@@ -46,6 +46,7 @@ fi
 # "brave-browser"           // Using alternative: Zen
 # "cakebrew"                // Using alternative: applite
 # "cheatsheet"              // Using alternative: Keyclu
+# "cmux"                    // Using alternatives: Ghostty, Rex, and herdr
 # "dash3"                   // No more available in repo
 # "diff-so-fancy"           // Using alternative: git-delta
 # "dozer"                   // Using alternative: Hidden Bar - from mas as this is not native Apple Silicon
@@ -305,7 +306,6 @@ ai_apps=(
 	"anythingllm"								# Chat with any LLM
 	"claude"										# Anthropic's official Claude AI desktop app
 	"claude-code"								# Anthropic's Terminal-based AI coding assistant
-	"cmux"											# Ghostty-based terminal for AI coding agents
 	"codex"											# OpenAI's terminal-based AI coding agent
 	"conductor"									# Claude code parallelisation
 	"google-gemini"							# Google's official Gemini AI desktop app
