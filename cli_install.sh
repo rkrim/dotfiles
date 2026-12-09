@@ -587,6 +587,7 @@ echo
 print_title "Dotfiles installation\n"
 dotfiles_symlink "home_files"
 vscode_family_keybindings_symlink
+tuios_config_symlink || print_warning "Could not link the TUIOS config"
 
 echo
 print_title "Update user default Shell (Requires Password):\n"

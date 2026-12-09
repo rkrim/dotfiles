@@ -334,6 +334,31 @@ function dotfiles_symlink {
 	return "$EXIT_SUCCESS"
 }
 
+# Link TUIOS's native macOS config and preserve an existing config beside it.
+function tuios_config_symlink {
+	local source_path="$PWD/home_files/config/tuios/config.toml"
+	local target_dir="$HOME/Library/Application Support/tuios"
+	local target_path="$target_dir/config.toml"
+	local backup_path="$target_path.bak"
+
+	[[ -f "$source_path" ]] || return "$EXIT_FAILURE"
+	[[ -L "$target_path" && "$(readlink "$target_path")" == "$source_path" ]] && return "$EXIT_SUCCESS"
+	mkdir -p "$target_dir" || return "$EXIT_FAILURE"
+
+	if [[ -e "$target_path" || -L "$target_path" ]]; then
+		if [[ -e "$backup_path" || -L "$backup_path" ]]; then
+			print_warning "TUIOS config backup already exists: '$backup_path'"
+			return "$EXIT_FAILURE"
+		fi
+		mv "$target_path" "$backup_path" || return "$EXIT_FAILURE"
+		ln -s "$source_path" "$target_path" && return "$EXIT_SUCCESS"
+		mv -n "$backup_path" "$target_path"
+		return "$EXIT_FAILURE"
+	fi
+
+	ln -s "$source_path" "$target_path"
+}
+
 # vscode_family_keybindings_symlink()
 # Link VS Code-compatible macOS user keybindings to the tracked configuration.
 # Existing files are preserved beside the original path with a .bak suffix.
