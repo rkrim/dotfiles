@@ -9,6 +9,9 @@
 # Sources  : ~/.shell.environment (guarded), ~/.bashrc
 # Notes    : Sources ~/.bashrc so login & non-login shells share one config
 
+# Docker Desktop CLI tools in the user's home directory.
+export PATH="$PATH:$HOME/.docker/bin"
+
 # Source shell.environment if exist
 if [ -f ~/.shell.environment ]; then
 	source ~/.shell.environment

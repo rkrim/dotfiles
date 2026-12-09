@@ -6,3 +6,6 @@
 # Order    : .zshenv → ❯ .zprofile → [.zshrc] → [.zlogin]
 # Notes    : shell.environment is already loaded by .zshenv; reserved for
 #            zsh login-specific config
+
+# Docker Desktop CLI tools in the user's home directory.
+export PATH="$PATH:$HOME/.docker/bin"
