@@ -22,3 +22,7 @@ fi
 if [ -f ~/.bashrc ]; then
 	source ~/.bashrc
 fi
+
+
+# Added by Ghostex so tools installed in $HOME/.local/share/ghostex/tools/bin run in new terminals.
+export PATH="$PATH:$HOME/.local/share/ghostex/tools/bin"
