@@ -89,6 +89,26 @@ To apply the optional macOS preferences separately:
 ./macos_defaults.sh
 ```
 
+## Recommended Extensions for VS Code-Compatible Editors
+
+The repository recommends the extensions below through [`.vscode/extensions.json`](.vscode/extensions.json).
+Open the Extensions panel and search for `@recommended` to install them in editors that support workspace recommendations.
+Extension availability depends on the editor's extension registry.
+
+These five extensions were installed in Antigravity IDE (`agy-ide`) on December 12, 2026,
+as reported by `agy-ide --list-extensions --show-versions`.
+The versions record that installation. Workspace recommendations use extension IDs and allow updates.
+
+| Extension | Extension ID | Installed version | Purpose |
+| --- | --- | --- | --- |
+| EditorConfig | `editorconfig.editorconfig` | 0.18.2 | Apply the repository's EditorConfig settings |
+| shfmt | `mkhl.shfmt` | 1.5.2 | Format shell scripts |
+| ShellCheck | `timonwong.shellcheck` | 0.48.5 | Detect shell script issues |
+| Git Graph (Rust) | `neophack.git-graph-rs` | 1.0.33 | Browse the Git commit graph |
+| Speedy Git | `onlineeric.speedy-git-ext` | 5.26.0 | Visualize the Git commit graph |
+
+Shell formatting uses shfmt. The workspace discourages `foxundermoon.shell-format` to avoid overlapping formatters.
+
 ## 🤝 Contributing
 
 Feel free to fork and customize for your own use! These dotfiles are highly personalized but may serve as inspiration.

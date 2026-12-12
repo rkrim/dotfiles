@@ -2,6 +2,8 @@
 	"recommendations": [
 		"editorconfig.editorconfig",
 		"mkhl.shfmt",
+		"neophack.git-graph-rs",
+		"onlineeric.speedy-git-ext",
 		"timonwong.shellcheck"
 	],
 	"unwantedRecommendations": [
